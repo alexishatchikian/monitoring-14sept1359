@@ -117,7 +117,12 @@ export function Monitoring() {
     try {
       const { data, error: fetchError } = await supabase
         .from('projects')
-        .select('*')
+        .select(`
+          id, title, short_description, start_date, end_date, 
+          beneficiaries, countries, cities, is_online, status, 
+          organization_id, continent, budget, long_description,
+          image_map, images
+        `)
         .eq('is_online', true)
         .eq('organization_id', '19e61ab1-9eae-42e6-a00d-c989237bd32b')
         .order('created_at', { ascending: false });
@@ -125,6 +130,33 @@ export function Monitoring() {
       if (fetchError) throw fetchError;
       setProjects(data || []);
       setFilteredProjects(data || []);
+    } catch (err: any) {
+      console.error('Error fetching projects:', err);
+      
+      // If it's a demo mode error, show sample data
+      if (err?.message?.includes('Demo mode')) {
+        const sampleProjects = [
+          {
+            id: 'demo-1',
+            title: 'Projet de démonstration',
+            short_description: 'Ceci est un projet de démonstration pour montrer les fonctionnalités de la plateforme.',
+            start_date: '2024-01-01',
+            end_date: '2024-12-31',
+            beneficiaries: 1000,
+            countries: ['France'],
+            cities: 'Paris, Lyon',
+            is_online: true,
+            status: 'in_progress',
+            organization_id: '19e61ab1-9eae-42e6-a00d-c989237bd32b'
+          }
+        ];
+        setProjects(sampleProjects);
+        setFilteredProjects(sampleProjects);
+        setError(null);
+        return;
+      }
+      
+      setError(t('failedToLoad'));
     } catch (err) {
       console.error('Error fetching projects:', err);
       setError(t('failedToLoad'));

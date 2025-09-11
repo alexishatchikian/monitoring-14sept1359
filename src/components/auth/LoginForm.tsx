@@ -32,12 +32,31 @@ export function LoginForm() {
       await login(email, password);
       navigate('/dashboard');
     } catch (err) {
+      // If it's a demo mode error, show a helpful message
+      if (err instanceof Error && err.message.includes('Demo mode')) {
+        setError('This is a demo version. Supabase database is not configured. Please set up your own Supabase instance to use authentication.');
+        return;
+      }
+      
+    } catch (err) {
       const message = err instanceof Error ? err.message : 'Adresse e-mail ou mot de passe invalide';
       setError(message);
       console.error('Erreur de connexion :', err);
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleDemoAccess = () => {
+    // For demo purposes, allow access without authentication
+    setError(null);
+    setIsLoading(true);
+    
+    // Simulate demo login
+    setTimeout(() => {
+      navigate('/monitoring');
+      setIsLoading(false);
+    }, 1000);
   };
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -134,6 +153,15 @@ export function LoginForm() {
                   className="w-full px-6 py-3 border border-black/10 rounded-full hover:bg-white/50 transition-colors duration-200 font-light"
                 >
                   Créer un compte
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDemoAccess}
+                  className="w-full px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors duration-200 font-light"
+                  disabled={isLoading}
+                >
+                  {isLoading ? 'Accès en cours...' : 'Accès démo (sans authentification)'}
                 </button>
               </div>
             </form>
