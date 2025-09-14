@@ -4,8 +4,8 @@
   force = true
 
 [build.environment]
-  VITE_SUPABASE_URL = "https://your-project-id.supabase.co"
-  VITE_SUPABASE_ANON_KEY = "your-anon-key-here"
+  VITE_SUPABASE_URL = "https://nogtiktsyxastvjawige.supabase.co"
+  VITE_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5vZ3Rpa3RzeXhhc3R2amF3aWdlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzY0Mzk5ODMsImV4cCI6MjA1MjAxNTk4M30.48H0B_kv8STLdWF3V9cRWnWwQdKPLz8Fr6nDj40HfVc"
 
 [[redirects]]
   from = "/*"
